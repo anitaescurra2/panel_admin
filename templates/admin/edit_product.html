@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-4">Editar producto</h2>
+
+<form method="POST" enctype="multipart/form-data" class="bg-white p-6 rounded-lg shadow space-y-4">
+  <div>
+    <label class="block text-sm font-medium text-gray-700">Nombre</label>
+    <input type="text" name="name" value="{{ product.name }}" required class="mt-1 block w-full border-gray-300 rounded-lg p-2">
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium text-gray-700">Descripción</label>
+    <textarea name="description" rows="3" required class="mt-1 block w-full border-gray-300 rounded-lg p-2">{{ product.description }}</textarea>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Precio</label>
+      <input type="number" step="0.01" name="price" value="{{ product.price }}" required class="mt-1 block w-full border-gray-300 rounded-lg p-2">
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Categoría</label>
+      <select name="category" class="mt-1 block w-full border-gray-300 rounded-lg p-2">
+        {% for c in categories %}
+          <option value="{{ c.id }}" {% if c.id == product.category_id %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium text-gray-700">Imagen actual</label>
+    <img src="{{ product.image }}" class="w-32 h-32 object-cover rounded my-2">
+    <input type="file" name="image" accept="image/*">
+  </div>
+
+  <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800">
+    Actualizar producto
+  </button>
+</form>
+{% endblock %}

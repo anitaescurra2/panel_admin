@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-2xl font-semibold mb-4">Productos existentes</h2>
+
+<table class="min-w-full bg-white rounded-lg shadow">
+  <thead class="bg-gray-200 text-gray-700">
+    <tr>
+      <th class="py-2 px-4 text-left">Imagen</th>
+      <th class="py-2 px-4 text-left">Nombre</th>
+      <th class="py-2 px-4 text-left">Categoría</th>
+      <th class="py-2 px-4 text-left">Precio</th>
+      <th class="py-2 px-4">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in products %}
+    <tr class="border-t">
+      <td class="py-2 px-4">
+        <img src="{{ p.image or '/static/img/default.jpg' }}" class="w-16 h-16 object-cover rounded">
+      </td>
+      <td class="py-2 px-4">{{ p.name }}</td>
+      <td class="py-2 px-4">{{ p.category.name }}</td>
+      <td class="py-2 px-4">${{ "%.2f"|format(p.price) }}</td>
+      <td class="py-2 px-4 text-center">
+        <a href="/admin/product/{{ p.id }}/edit" class="text-blue-600 hover:underline">Editar</a> |
+        <a href="/admin/product/{{ p.id }}/delete" class="text-red-600 hover:underline" onclick="return confirm('¿Eliminar producto?')">Eliminar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
